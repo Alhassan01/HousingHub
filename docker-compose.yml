@@ -1,0 +1,21 @@
+# PostgreSQL for local development:  docker compose up -d
+services:
+  db:
+    image: postgres:16
+    container_name: housinghub-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: housinghub
+      POSTGRES_PASSWORD: Sniper30
+      POSTGRES_DB: housinghub_sl
+    ports:
+      - "127.0.0.1:5432:5432"      # change the left number (e.g. 5433) if port 5432 is already in use
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U housinghub -d housinghub_sl"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+volumes:
+  pgdata:
