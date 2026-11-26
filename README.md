@@ -40,3 +40,4 @@ docker exec -it housinghub-db psql -U housinghub -d housinghub_sl -c "\dt"   # l
 
 ## Documents
 `docs/REQUIREMENTS.md` (full SRS) · `docs/COMPARISON.md` (what was merged from the HousingHub SL source) · `database/schema.sql` (full schema)
+"# housinghub-sl" 
